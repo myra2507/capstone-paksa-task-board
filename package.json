@@ -1,0 +1,8 @@
+{
+  "name": "club-task-event-hub",
+  "private": true,
+  "description": "Club Task and Event Hub. No dependencies; tests use Node's built-in test runner.",
+  "scripts": {
+    "test": "node --test"
+  }
+}
