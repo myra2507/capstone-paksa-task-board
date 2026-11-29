@@ -1,5 +1,7 @@
 # D11 — Story 2 (View Task Due Dates) Checks
 
+> **Historical record (D11, Nov 2026).** This describes the tests as added at commit `2decf33`, before CP-M4. Paths below such as `js/dates.js` now live under `src/` (the file is `src/js/dates.js`), and `tests/dates.test.js` now loads it from there. `npm test` now runs these nine tests (A–I) **plus** the unit tests added in CP-M4, so its total is no longer 9, and `package.json` now also has `start` and `test:e2e` scripts and a Playwright dev dependency. For current instructions see [`../README.md`](../README.md); for current tests and results see [`test-plan.md`](test-plan.md).
+
 **D11 question:** How would you know you didn't break it?
 
 **Feature:** Story 2 — View Task Due Dates (`docs/02-prd.md` §7), plus the related due-date, overdue, ordering, and local-date rules in PRD §10 and §13 and in `docs/03-architecture.md`.

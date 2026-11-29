@@ -1,6 +1,6 @@
 // D11 automated tests for Story 2 — View Task Due Dates.
 //
-// These tests load the REAL js/dates.js file, the same file the browser
+// These tests load the REAL src/js/dates.js file, the same file the browser
 // loads with <script src="js/dates.js">. Nothing from dates.js is copied
 // here. The file runs as a plain script, so its top-level functions
 // (compareTasks, isOverdue, formatDueDate, todayLocalISO, ...) become
@@ -18,7 +18,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 const vm = require("node:vm");
 
-const datesFile = path.join(__dirname, "..", "js", "dates.js");
+const datesFile = path.join(__dirname, "..", "src", "js", "dates.js");
 vm.runInThisContext(fs.readFileSync(datesFile, "utf8"), { filename: datesFile });
 
 // ---------------------------------------------------------------------------

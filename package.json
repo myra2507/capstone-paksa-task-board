@@ -1,8 +1,16 @@
 {
   "name": "club-task-event-hub",
   "private": true,
-  "description": "Club Task and Event Hub. No dependencies; tests use Node's built-in test runner.",
+  "description": "Club Task and Event Hub. Plain HTML/CSS/JS app with no runtime dependencies. Unit tests use Node's built-in test runner; browser tests use Playwright (dev dependency only).",
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
-    "test": "node --test"
+    "start": "node scripts/serve.js",
+    "test": "node --test",
+    "test:e2e": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.63.0"
   }
 }

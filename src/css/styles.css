@@ -40,6 +40,8 @@ body {
 }
 
 .site-header nav {
+  display: flex;
+  gap: 16px;
   margin-left: auto;
 }
 
@@ -173,6 +175,59 @@ section h2 {
   margin-left: 0;
 }
 
+/* Main hub: My Tasks and Upcoming Events side by side on a desktop,
+   stacked on narrow windows. Each section is its own box. */
+
+main.hub {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: 24px;
+  align-items: start;
+}
+
+main.hub section {
+  margin-top: 24px;
+}
+
+/* Upcoming Events list */
+
+.event-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.event {
+  padding: 12px 0;
+  border-top: 1px solid var(--border);
+}
+
+.event:first-child {
+  border-top: none;
+}
+
+.event .event-title {
+  margin: 0 0 4px;
+  font-size: 1.05rem;
+}
+
+.event .event-details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 0 0 4px;
+  font-size: 0.95rem;
+}
+
+.event .event-date {
+  font-weight: 600;
+}
+
+.event .event-description {
+  margin: 0;
+  color: var(--muted);
+}
+
 /* Officer form */
 
 .field {
@@ -258,4 +313,28 @@ button[type="submit"] {
 
 [hidden] {
   display: none !important;
+}
+
+/* Officer event management */
+
+.field-row {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.hint {
+  margin-top: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.past-label {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 0 8px;
+  color: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-size: 0.85rem;
 }

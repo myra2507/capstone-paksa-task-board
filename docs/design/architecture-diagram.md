@@ -1,6 +1,6 @@
 # Architecture Diagram — Club Task and Event Hub
 
-> **Status: planned.** These diagrams describe the intended MVP design from [`../03-architecture.md`](../03-architecture.md). None of these components have been built yet.
+> **Status: original plan (CP-M3), not what was built.** These diagrams describe the design planned in [`../03-architecture.md`](../03-architecture.md) §1–§10. The browser part (pages, demo-user picker, officer pages) was built, in `src/`. **Vercel, the Supabase API, PostgreSQL, and `supabase-js` were not built**; the MVP stores data in the browser's `localStorage` and runs locally with `npm start`. See section 0 of the architecture document and decision [`0002`](../decisions/0002-localstorage-for-mvp.md).
 
 GitHub renders the Mermaid code blocks below as diagrams automatically.
 

@@ -16,21 +16,29 @@
       </select>
     </div>
     <nav>
-      <a id="officer-link" href="officer-tasks.html" hidden>Officer: manage tasks</a>
+      <a id="officer-link" class="officer-only" href="officer-tasks.html" hidden>Officer: manage tasks</a>
+      <a id="officer-events-link" class="officer-only" href="officer-events.html" hidden>Officer: manage events</a>
+      <a id="officer-roster-link" class="officer-only" href="officer-roster.html" hidden>Officer: manage roster</a>
     </nav>
   </header>
 
   <p class="prototype-banner">
-    Prototype: tasks are saved only in this browser (localStorage). There is no login; "Viewing as" is a demo picker.
+    Prototype: data is saved only in this browser (localStorage). There is no login; "Viewing as" is a demo picker, not real authentication.
   </p>
   <p id="storage-notice" class="notice" role="alert" hidden></p>
 
-  <main>
-    <section aria-labelledby="my-tasks-heading">
+  <main class="hub">
+    <section id="my-tasks-section" aria-labelledby="my-tasks-heading">
       <h2 id="my-tasks-heading">My Tasks</h2>
       <p id="task-message" class="message" role="status"></p>
       <p id="my-tasks-empty" class="empty"></p>
       <ul id="my-tasks" class="task-list"></ul>
+    </section>
+
+    <section id="upcoming-events-section" aria-labelledby="upcoming-events-heading">
+      <h2 id="upcoming-events-heading">Upcoming Events</h2>
+      <p id="events-empty" class="empty"></p>
+      <ul id="upcoming-events" class="event-list"></ul>
     </section>
   </main>
 

@@ -1,15 +1,44 @@
 # Technical Architecture — Club Task and Event Hub
 
-> **Status: planned.** Nothing described in this document has been built yet. Every component, table, page, and query below is a design for the MVP defined in [`02-prd.md`](02-prd.md). Where this document makes a choice the PRD does not spell out, it is labeled **Assumption**.
+> **Status (updated 2026-11-29, CP-M4): partly implemented, with a different storage layer.** This document was written in CP-M3 (Oct 2026) as the plan for the MVP in [`02-prd.md`](02-prd.md). The frontend design was built. The planned **Supabase/PostgreSQL backend, Vercel hosting, and the `supabase-js` client were not built**; the MVP stores data in the browser's `localStorage` instead (decision [`0002`](decisions/0002-localstorage-for-mvp.md)). Section 0 below describes what exists now. Sections 1–10 are the original plan, kept as written, with a short note at the start of each section that differs from what was built. Where this document makes a choice the PRD does not spell out, it is labeled **Assumption**.
 
 Related documents:
 
-* Diagram: [`design/architecture-diagram.md`](design/architecture-diagram.md)
-* Stack decision: [`decisions/0001-backend-stack.md`](decisions/0001-backend-stack.md)
+* What is built and how to run it: [`../README.md`](../README.md)
+* Storage decision for the MVP: [`decisions/0002-localstorage-for-mvp.md`](decisions/0002-localstorage-for-mvp.md)
+* Original stack decision (planned, not built): [`decisions/0001-backend-stack.md`](decisions/0001-backend-stack.md)
+* Diagram of the original plan: [`design/architecture-diagram.md`](design/architecture-diagram.md)
+* Tests: [`test-plan.md`](test-plan.md)
+
+---
+
+## 0. Implementation status (as built for CP-M4)
+
+```
+Browser (HTML/CSS/JS in src/)  ──page files──  scripts/serve.js (local Node.js static server)
+        │
+        └── reads and writes ──►  localStorage in that same browser (keys clubHub.*)
+```
+
+| Part | Planned in CP-M3 (sections 1–10) | Built for the MVP |
+|---|---|---|
+| Frontend | Plain HTML, CSS, JavaScript; no framework, no build step | **Implemented as planned**, in `src/`: `index.html` (main hub), `officer-tasks.html`, `officer-events.html`, `officer-roster.html`, `css/styles.css`, and the scripts in `src/js/`. |
+| Demo-user picker | "Viewing as" dropdown; choice kept in `localStorage` (§4) | **Implemented as planned** (`src/js/current-user.js`). |
+| Data storage | Supabase project with PostgreSQL tables `members`, `tasks`, `events` (§3.2, §3.3) | **Not implemented.** Data is stored in the browser's `localStorage` by `src/js/storage.js`, using the same three kinds of records. |
+| Data access | `supabase-js` from a CDN, in `js/supabase.js` (§3.1) | **Not implemented.** Pages call the plain functions in `src/js/storage.js`. No CDN scripts are loaded. |
+| Data rules | Enforced by the database: foreign key, `ON DELETE RESTRICT`, `date` type, `NULLS LAST` sort (§3.3) | **Enforced in JavaScript:** `src/js/validation.js` (required fields, assignee on the current roster, real calendar dates) and `src/js/storage.js` (a member with any task cannot be removed; the last officer cannot be removed or demoted; member ids are never reused). Sorting and the local "today" are in `src/js/dates.js`. |
+| Hosting | Vercel, auto-deployed from `main` (§3.4) | **Not implemented.** The app runs locally: `npm start` runs `scripts/serve.js`, which serves `src/` at `http://localhost:8000`. It is not deployed anywhere. |
+| Authentication | None; demo picker only (§4, §6) | Same: **no real authentication.** "Officers only" and "only your own tasks" are checked by the page code before every change. |
+| Real-time updates | None | None. Refreshing the page shows saved changes. |
+| Tests | Not planned in CP-M3 | Unit tests (`npm test`, Node's built-in runner) and browser tests (`npm run test:e2e`, Playwright with Chromium, a dev dependency only). See [`test-plan.md`](test-plan.md). |
+
+**Why localStorage for the MVP** (full record in [`0002`](decisions/0002-localstorage-for-mvp.md)): the PRD needs no real-time updates, allows demonstration data, and does not require authentication (PRD §11). Keeping all data in the browser means anyone can clone the repository and run the app with only Node.js — no cloud account, keys, or setup — which is the CP-M4 goal. The cost is that data is not shared between people or devices and there is no server-side protection, so this MVP is a demo, not a system a real club could use.
 
 ---
 
 ## 1. Summary
+
+> **Original plan.** Vercel and Supabase were not built; see section 0.
 
 The Club Task and Event Hub will be a **static website** written in plain HTML, CSS, and JavaScript, hosted on **Vercel**. The website will read and write data in a **Supabase** project, which provides a **PostgreSQL** database and an automatically generated web API for it.
 
@@ -68,7 +97,9 @@ Each component is tied to the requirements it exists to serve. If a component di
 | Show a clear message when Supabase **refuses** to remove a member who still has tasks. | R12 |
 | Reload the affected list after every save, so the user sees the saved result. | R14 |
 
-**Planned file layout** (not created yet):
+> **As built:** the pages and scripts were created under `src/` (for example `src/index.html`, `src/js/hub.js`). `js/supabase.js` was not created; `src/js/storage.js` (localStorage) and `src/js/validation.js` took its place. The planned "separate requests" for My Tasks and Upcoming Events became two separately rendered, separately error-handled sections. The roster-removal refusal comes from `removeMember()` in `src/js/storage.js`, not from Supabase.
+
+**Planned file layout** (original plan):
 
 ```
 index.html            Main hub + demo-user picker      (R2–R8)
@@ -86,6 +117,8 @@ js/hub.js, js/officer-*.js   Page-specific code
 
 ### 3.2 Supabase API (auto-generated REST API)
 
+> **Not implemented** (planned only). See section 0 and decision 0002.
+
 **What it is:** Supabase automatically creates a web API for every table in the database. The frontend sends it HTTPS requests; it turns them into SQL, runs them, and returns JSON. We write **no server code**.
 
 **Responsibilities:**
@@ -100,6 +133,8 @@ js/hub.js, js/officer-*.js   Page-specific code
 The frontend authenticates to the API only with the project's **publishable (anon) key**, which Supabase designs to be visible in browser code. The **service-role (secret) key will never be placed in the frontend or committed to this repository.**
 
 ### 3.3 PostgreSQL database
+
+> **Not implemented** (planned only). The same members, tasks, and events records are stored in `localStorage`, and the rules listed below are enforced in JavaScript instead (section 0).
 
 **What it is:** the relational database inside the Supabase project. It stores the three kinds of MVP data and enforces the PRD's data rules itself, so the rules hold even if the frontend has a bug.
 
@@ -149,6 +184,8 @@ There is **no `clubs` table**, because the PRD supports exactly one club (R1).
 
 ### 3.4 Vercel hosting
 
+> **Not implemented** (planned only). The MVP is not deployed; it runs locally with `npm start` (section 0).
+
 **What it is:** a service that serves static files from a public URL.
 
 **Responsibilities:**
@@ -167,6 +204,8 @@ Vercel runs **no application code** for this project: no serverless functions, n
 
 ## 4. Demo-user picker
 
+> **As built:** implemented as described, except the dropdown is filled from the roster saved in `localStorage` rather than from a `members` table. The assumption below (a removed member's saved choice is cleared) is implemented in `getCurrentMember()`.
+
 The PRD (§11) says "A simple demo user-selection system can identify the current roster member and their role" and "Full authentication is not required." The design follows that exactly:
 
 1. The header of the main hub contains a **"Viewing as:"** dropdown filled from the `members` table (name and role).
@@ -181,6 +220,8 @@ There are **no passwords, no sign-up, no email links, and no Supabase Auth.** Pu
 ---
 
 ## 5. Story trace — "View Assigned Tasks" (Story 1)
+
+> **Original plan.** Steps 1 and 3–6 (Vercel, Supabase API, PostgreSQL) were not built. As built: the browser loads the page from the local server; `hub.js` reads the chosen member from `localStorage`, gets that member's tasks with `tasksAssignedTo()` from `src/js/storage.js`, sorts them with `compareTasks()` from `src/js/dates.js`, and renders Upcoming Events as a separate section. Steps 2 and 7–8 work as described.
 
 > *As a club member, I want to see tasks assigned to me so that I know what I am responsible for.* (PRD Story 1)
 
@@ -207,6 +248,8 @@ This is the planned path of one request from the browser to the database and bac
 ---
 
 ## 6. Known limitation: no real access control
+
+> **Still true, and wider in the MVP.** With `localStorage` there is no database or Row Level Security at all; anyone using the browser's developer tools can read or change the saved data directly. The pages re-check the current user's role before every officer action and re-check task ownership before marking complete, but this is not security.
 
 Because the PRD intentionally has no login, **the database cannot tell who is making a request.** Every visitor uses the same publishable key.
 
@@ -243,6 +286,8 @@ Each item below is out of scope in the PRD (§8 "Won't Have This Semester", §11
 
 ## 8. Risks and how the design handles them
 
+> **As built:** the Supabase pausing and publishable-key risks no longer apply, because Supabase is not used. The local-date risk is handled in `src/js/dates.js` and tested (see [`test-plan.md`](test-plan.md)). New risks from `localStorage` (data not shared, erased by clearing site data) are listed in decision 0002.
+
 | Risk | Impact | Plan |
 |---|---|---|
 | **Supabase free projects pause after about 7 days of low activity** (per Supabase's [Project Pausing docs](https://supabase.com/docs/guides/platform/free-project-pausing)). | The app shows errors during a demo or grading. | Open the project or use the app a few times a week near due dates; restore the project from the dashboard if it pauses. |
@@ -253,6 +298,8 @@ Each item below is out of scope in the PRD (§8 "Won't Have This Semester", §11
 ---
 
 ## 9. Assumptions (all in one place)
+
+> **As built:** assumptions 1–6 and 8 hold in the MVP, with "database" read as "`src/js/storage.js`". Assumption 7 (loading `supabase-js` from a CDN) no longer applies.
 
 1. **No `clubs` table** — the MVP supports exactly one club.
 2. **Removing a member permanently deletes their roster row**; the database blocks this while they have any tasks (complete or not).
@@ -266,6 +313,8 @@ Each item below is out of scope in the PRD (§8 "Won't Have This Semester", §11
 ---
 
 ## 10. Stack choice: Supabase over Firebase, and what it costs
+
+> **Original plan.** This comparison led to decision 0001. For the MVP, decision [`0002`](decisions/0002-localstorage-for-mvp.md) chose `localStorage` instead; neither Supabase nor Firebase is used.
 
 The short decision record is [`decisions/0001-backend-stack.md`](decisions/0001-backend-stack.md). This section holds the full comparison behind it. The two finalists from D06 were Supabase and Firebase (Cloud Firestore).
 

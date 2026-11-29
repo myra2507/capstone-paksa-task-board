@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Manage Roster</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <h1>Manage Roster</h1>
+    <p id="viewing-as-text" class="viewing-as"></p>
+    <nav>
+      <a href="index.html">Back to main hub</a>
+      <a href="officer-tasks.html">Manage tasks</a>
+      <a href="officer-events.html">Manage events</a>
+    </nav>
+  </header>
+
+  <p class="prototype-banner">
+    Prototype: data is saved only in this browser (localStorage). There is no login; "Viewing as" is a demo picker, not real authentication.
+  </p>
+  <p id="storage-notice" class="notice" role="alert" hidden></p>
+
+  <main>
+    <p id="officers-only" class="notice" hidden>
+      Officers only. Choose an officer in "Viewing as" on the main hub to manage the roster.
+    </p>
+
+    <div id="officer-area" hidden>
+      <p id="page-message" class="message" role="status"></p>
+
+      <section aria-labelledby="form-heading">
+        <h2 id="form-heading">Add member</h2>
+        <form id="member-form" novalidate>
+          <div class="field">
+            <label for="member-name">Name (required)</label>
+            <input id="member-name" name="name" type="text" aria-describedby="member-name-error">
+            <p id="member-name-error" class="field-error"></p>
+          </div>
+          <div class="field">
+            <label for="member-role">Role (required)</label>
+            <select id="member-role" name="role" aria-describedby="member-role-error">
+              <option value="member">Member</option>
+              <option value="officer">Officer</option>
+            </select>
+            <p id="member-role-error" class="field-error"></p>
+          </div>
+          <div class="form-actions">
+            <button id="save-button" type="submit">Add member</button>
+            <button id="cancel-button" type="button" hidden>Cancel</button>
+          </div>
+        </form>
+      </section>
+
+      <section aria-labelledby="roster-heading">
+        <h2 id="roster-heading">Club Roster</h2>
+        <p class="hint">A member who still has assigned tasks can't be removed. Reassign or delete their tasks on the Manage tasks page first. The club must always have at least one officer.</p>
+        <table id="roster" class="task-table">
+          <thead>
+            <tr>
+              <th scope="col">Name</th>
+              <th scope="col">Role</th>
+              <th scope="col">Assigned tasks</th>
+              <th scope="col">Actions</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </section>
+    </div>
+  </main>
+
+  <script src="js/dates.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/validation.js"></script>
+  <script src="js/current-user.js"></script>
+  <script src="js/officer-roster.js"></script>
+</body>
+</html>

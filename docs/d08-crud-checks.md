@@ -1,5 +1,7 @@
 # D08 — Task CRUD Checks
 
+> **Historical record (D08, Oct 2026).** This describes the app as it was at commit `8e24df4`, before CP-M4. At that time the app files were at the repository root (`index.html`, `officer-tasks.html`, `js/…`, `css/…`) and it was run with `python3 -m http.server 8000` from the root. They have since moved to `src/` (for example `src/index.html`), and events and roster management were added. For current instructions see [`../README.md`](../README.md); for current tests see [`test-plan.md`](test-plan.md).
+
 Observable checks for the D08 task CRUD prototype. Each check has an action and the result you should be able to **see** on the page.
 
 ## How results are recorded

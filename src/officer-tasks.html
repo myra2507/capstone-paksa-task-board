@@ -12,11 +12,13 @@
     <p id="viewing-as-text" class="viewing-as"></p>
     <nav>
       <a href="index.html">Back to main hub</a>
+      <a href="officer-events.html">Manage events</a>
+      <a href="officer-roster.html">Manage roster</a>
     </nav>
   </header>
 
   <p class="prototype-banner">
-    Prototype: tasks are saved only in this browser (localStorage). There is no login; "Viewing as" is a demo picker.
+    Prototype: data is saved only in this browser (localStorage). There is no login; "Viewing as" is a demo picker, not real authentication.
   </p>
   <p id="storage-notice" class="notice" role="alert" hidden></p>
 
@@ -49,7 +51,8 @@
           </div>
           <div class="field">
             <label for="task-due-date">Due date (optional)</label>
-            <input id="task-due-date" name="dueDate" type="date">
+            <input id="task-due-date" name="dueDate" type="date" aria-describedby="task-due-date-error">
+            <p id="task-due-date-error" class="field-error"></p>
           </div>
           <div class="form-actions">
             <button id="save-button" type="submit">Save task</button>
@@ -80,6 +83,7 @@
 
   <script src="js/dates.js"></script>
   <script src="js/storage.js"></script>
+  <script src="js/validation.js"></script>
   <script src="js/current-user.js"></script>
   <script src="js/officer-tasks.js"></script>
 </body>

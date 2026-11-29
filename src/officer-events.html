@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Manage Events</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <h1>Manage Events</h1>
+    <p id="viewing-as-text" class="viewing-as"></p>
+    <nav>
+      <a href="index.html">Back to main hub</a>
+      <a href="officer-tasks.html">Manage tasks</a>
+      <a href="officer-roster.html">Manage roster</a>
+    </nav>
+  </header>
+
+  <p class="prototype-banner">
+    Prototype: data is saved only in this browser (localStorage). There is no login; "Viewing as" is a demo picker, not real authentication.
+  </p>
+  <p id="storage-notice" class="notice" role="alert" hidden></p>
+
+  <main>
+    <p id="officers-only" class="notice" hidden>
+      Officers only. Choose an officer in "Viewing as" on the main hub to manage events.
+    </p>
+
+    <div id="officer-area" hidden>
+      <p id="page-message" class="message" role="status"></p>
+
+      <section aria-labelledby="form-heading">
+        <h2 id="form-heading">Create event</h2>
+        <form id="event-form" novalidate>
+          <div class="field">
+            <label for="event-title">Title (required)</label>
+            <input id="event-title" name="title" type="text" aria-describedby="event-title-error">
+            <p id="event-title-error" class="field-error"></p>
+          </div>
+          <div class="field">
+            <label for="event-date">Date (required)</label>
+            <input id="event-date" name="date" type="date" aria-describedby="event-date-error">
+            <p id="event-date-error" class="field-error"></p>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="event-start-time">Start time (optional)</label>
+              <input id="event-start-time" name="startTime" type="time" aria-describedby="event-start-time-error">
+              <p id="event-start-time-error" class="field-error"></p>
+            </div>
+            <div class="field">
+              <label for="event-end-time">End time (optional)</label>
+              <input id="event-end-time" name="endTime" type="time" aria-describedby="event-end-time-error">
+              <p id="event-end-time-error" class="field-error"></p>
+            </div>
+          </div>
+          <div class="field">
+            <label for="event-location">Location (optional)</label>
+            <input id="event-location" name="location" type="text">
+          </div>
+          <div class="field">
+            <label for="event-description">Description (optional)</label>
+            <textarea id="event-description" name="description" rows="3"></textarea>
+          </div>
+          <div class="form-actions">
+            <button id="save-button" type="submit">Save event</button>
+            <button id="cancel-button" type="button" hidden>Cancel</button>
+          </div>
+        </form>
+      </section>
+
+      <section aria-labelledby="all-events-heading">
+        <h2 id="all-events-heading">All Events</h2>
+        <p class="hint">Past events are kept here but are not shown in Upcoming Events on the main hub.</p>
+        <p id="all-events-empty" class="empty"></p>
+        <table id="all-events" class="task-table">
+          <thead>
+            <tr>
+              <th scope="col">Title</th>
+              <th scope="col">Date</th>
+              <th scope="col">Time</th>
+              <th scope="col">Location</th>
+              <th scope="col">Description</th>
+              <th scope="col">Actions</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </section>
+    </div>
+  </main>
+
+  <script src="js/dates.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/validation.js"></script>
+  <script src="js/current-user.js"></script>
+  <script src="js/officer-events.js"></script>
+</body>
+</html>

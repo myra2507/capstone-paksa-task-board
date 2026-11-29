@@ -1,5 +1,7 @@
 # D08 Discovery Log — Task CRUD
 
+> **Historical record (D08, Oct 2026).** This log describes the app as it was at commit `8e24df4`, before CP-M4. At that time the app files were at the repository root (`index.html`, `officer-tasks.html`, `js/…`, `css/…`) and it was run with `python3 -m http.server 8000` from the root. They have since moved to `src/` (for example `src/index.html`), and events and roster management were added. For current instructions see [`../README.md`](../README.md); for current tests see [`test-plan.md`](test-plan.md).
+
 Project: Club Task and Event Hub (`myra2507/capstone-paksa-task-board`), branch `claude/practical-euler-lwkor2`.
 Built with Claude Code. Full check list and results: [`d08-crud-checks.md`](d08-crud-checks.md).
 
