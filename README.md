@@ -21,9 +21,20 @@ It is built with plain HTML, CSS, and JavaScript (no framework, no build step) a
 
 ## Requirements
 
-* **[Node.js](https://nodejs.org/) 22 or newer** (includes `npm`). This is the only requirement to run the app and the unit tests.
+* **[Git](https://git-scm.com/)**, to clone the repository.
+* **[Node.js](https://nodejs.org/) 22 or newer** (includes `npm`). Together with Git, this is all you need to run the app and the unit tests.
 * For the browser tests only: Playwright's Chromium browser, installed with one command (see below).
 * Python is **not** required. (See "Other ways to run" if you prefer it.)
+
+**No secrets, API keys, backend credentials, or `.env` file are required to run this project.**
+
+Check your Node.js version before you start:
+
+```bash
+node -v
+```
+
+The version shown must be **22 or newer** (for example, `v22.x.x`). If it is older, install a newer Node.js before continuing.
 
 ## Get started
 
@@ -38,10 +49,10 @@ cd capstone-paksa-task-board
 ```
 
 ```bash
-npm install
+npm ci
 ```
 
-`npm install` installs only the development tool used by the browser tests (`@playwright/test`). The app itself has no dependencies.
+`npm ci` installs the exact versions recorded in `package-lock.json`. It installs only the development tool used by the browser tests (`@playwright/test`). The app itself has no dependencies.
 
 ### Start the app
 
