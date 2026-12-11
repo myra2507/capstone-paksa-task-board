@@ -11,7 +11,7 @@ This plan maps every MVP acceptance criterion in [`02-prd.md`](02-prd.md) to the
 | Suite | Command | What it runs | Needs |
 |---|---|---|---|
 | **Unit** | `npm test` | `tests/*.test.js` with Node's built-in test runner (`node --test`). Loads the real files from `src/js/` with an in-memory `localStorage`; no browser. | Node.js 22+. No install. |
-| **Browser** | `npm run test:e2e` | `e2e/*.spec.js` with Playwright in headless Chromium against the real pages, served by `scripts/serve.js` on port 8123. | `npm install`, then `npx playwright install chromium` (first time only). |
+| **Browser** | `npm run test:e2e` | `e2e/*.spec.js` with Playwright in headless Chromium against the real pages, served by `scripts/serve.js` on port 8123. | `npm ci`, then `npx playwright install chromium` (first time only). |
 
 Notes:
 
@@ -286,7 +286,7 @@ Automated tests do not replace a person using the app. The checks below have **n
 | MC-3 | Are the required-field messages on the task, event, and roster forms easy to notice and understand? | Readability. | NOT RUN |
 | MC-4 | Delete a task, an event, and a member: does the browser's own confirmation dialog appear with the right text, and does Cancel keep the item? | The real dialog's appearance is not tested (Playwright answers it automatically). | NOT RUN |
 | MC-5 | Run the main flow (PRD §6) in Firefox or Safari. | Browser tests use Chromium only. | NOT RUN |
-| MC-6 | Clone the repository into an empty folder and follow only the README to run the app and both test suites. | Checks the instructions, not the code. Planned for CP-M4 Step 8. | NOT RUN |
+| MC-6 | Clone the repository into an empty folder and follow only the README to run the app and both test suites. | Checks the instructions, not the code. | NOT RUN |
 
 ---
 

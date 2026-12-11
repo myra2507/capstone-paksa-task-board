@@ -1,5 +1,5 @@
 // Browser (end-to-end) tests. Run with:  npm run test:e2e
-// First time only:  npm install  and  npx playwright install chromium
+// First time only:  npm ci  and  npx playwright install chromium
 const { defineConfig } = require("@playwright/test");
 
 const PORT = 8123;

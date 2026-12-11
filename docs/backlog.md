@@ -1,6 +1,6 @@
 # Backlog — Club Task and Event Hub
 
-This backlog records how the project developed, what is done, what was deferred or cut, and what is still open. It covers the branch `claude/practical-euler-lwkor2` up to commit `c0ca888`.
+This backlog records how the project developed, what is done, what was deferred or cut, and what is still open. It covers the branch `claude/practical-euler-lwkor2` up to commit `dde05ff`.
 
 **How to read it**
 
@@ -77,6 +77,12 @@ A comments-only `.env.example` was added so the required `cp .env.example .env` 
 
 * Evidence: `c0ca888` (2026-12-11 UTC), `.env.example`, `.gitignore`, `README.md`.
 
+### 1.9 Backlog and project instructions (Dec 2026)
+
+This backlog was added, and then a root-level `CLAUDE.md` with project-specific instructions for Claude Code sessions (what is built, commands, scope, code and test conventions, and what needs the user's approval). Neither changed the app or the tests.
+
+* Evidence: `b9dfb79` (2026-12-11 UTC), `docs/backlog.md`; `dde05ff` (2026-12-11 UTC), `CLAUDE.md`.
+
 ---
 
 ## 2. Key decision: from Supabase to localStorage
@@ -116,7 +122,7 @@ Supporting work that is also done:
 
 * **Planning:** concept brief (`5754fde`), PRD (`fc4640c`, `0fc4ddd`), architecture and decision 0001 (`06d9c68`, `9b47aef`).
 * **Test documentation:** D08 checks (`8e24df4`, `1430f19`), D11 checks (`2decf33`), MVP test plan with acceptance-criteria mapping and deliberate-break results (`475c83a`).
-* **Setup:** README, `npm start`, `npm test`, `npm run test:e2e` (`475c83a`); setup clarifications (`0e525a6`); `.env.example` and `.gitignore` (`c0ca888`).
+* **Setup:** README, `npm start`, `npm test`, `npm run test:e2e` (`475c83a`); setup clarifications (`0e525a6`); `.env.example` and `.gitignore` (`c0ca888`); this backlog (`b9dfb79`); root-level `CLAUDE.md` (`dde05ff`).
 
 ---
 
@@ -184,9 +190,9 @@ Task reminders, event reminders, assignment notifications, calendar or email int
 | Item | Why it is open | Source |
 |---|---|---|
 | Run manual checks MC-1 to MC-5 and record what was seen | Still `NOT RUN` in the test plan. | Test plan §9 |
-| Record a result for MC-6, or leave it as `NOT RUN` | The test plan has no recorded MC-6 result and still says "Planned for CP-M4 Step 8". | Test plan §9 |
-| Make the install command consistent | The README uses `npm ci` (`0e525a6`), but three files still say `npm install`: test plan §1, decision 0002 (Consequences), and a comment in `playwright.config.js`. | Those files |
-| Add a project `CLAUDE.md` | Not present in the repository. | Repository root |
+| Record a result for MC-6, or leave it as `NOT RUN` | The test plan has no recorded MC-6 result. It stays `NOT RUN` until a person performs it and records what they saw. | Test plan §9 |
+| Make the install command consistent | **Completed** in the final consistency pass: test plan §1 and the comment in `playwright.config.js` now say `npm ci`, matching the README (`0e525a6`). Decision 0002 (Consequences) still says `npm install` and is left unchanged on purpose, because it is a historical decision record and the sentence is still true. | Test plan §1, `playwright.config.js` |
+| Add a project `CLAUDE.md` | **Completed** in `dde05ff`: root-level `CLAUDE.md` added. | Repository root |
 | Run both test suites again before submission | Recorded results are a snapshot from 2026-11-29. | Test plan §2 |
 
 Not planned for this semester: everything in section 4, and the production changes listed in decision 0002 (real authentication, a shared database, server-side access rules, hosting).
@@ -208,3 +214,5 @@ Not planned for this semester: everything in section 4, and the production chang
 | `475c83a` | 2026-11-29 | CP-M4 | Events, roster, `src/` layout, Node server, 69 unit + 81 browser tests, test plan, decision 0002 |
 | `0e525a6` | 2026-12-01 | D12 | README setup improvements (`npm ci`, Node check, no secrets) |
 | `c0ca888` | 2026-12-11 (UTC) | Final submission | `.env.example`, `.env` ignored, README setup step |
+| `b9dfb79` | 2026-12-11 (UTC) | Final submission | This backlog (`docs/backlog.md`) |
+| `dde05ff` | 2026-12-11 (UTC) | Final submission | Root-level `CLAUDE.md` (project instructions for Claude Code) |

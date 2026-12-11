@@ -173,11 +173,14 @@ scripts/serve.js         Static file server used by `npm start` and the browser 
 tests/                   Unit tests (`npm test`)
 e2e/                     Browser tests (`npm run test:e2e`)
 playwright.config.js     Browser test settings (Chromium, port 8123)
+CLAUDE.md                Project instructions for Claude Code sessions
+.env.example             Comments-only template for `cp .env.example .env` (no variables needed)
 docs/                    Project documents
   01-concept-brief.md      Concept brief
   02-prd.md                Product requirements (source of truth for the MVP)
   03-architecture.md       Architecture: what is built and what was planned
   test-plan.md             Acceptance criteria → tests, results, limitations
+  backlog.md               Project history, completed, deferred, and cut work, open items
   decisions/               Architecture decision records
   design/                  Architecture diagrams (original plan)
   d08-*.md, d11-*.md       Earlier milestone records (historical)
