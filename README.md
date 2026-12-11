@@ -1,6 +1,6 @@
 # Club Task and Event Hub
 
-A small web app for **one student club**. Members open one page, the **main hub**, to see the tasks assigned to them and the club's upcoming events. Officers assign and manage tasks, manage events, and keep the club roster up to date.
+Club Task and Event Hub is a web app for the members and officers of **one student club** that shows each member their assigned tasks and the club's upcoming events on one **main hub** page, and lets officers manage tasks, events, and the club roster.
 
 It is built with plain HTML, CSS, and JavaScript (no framework, no build step) and saves data in the browser's **localStorage**. This is the IST 300 capstone MVP; the requirements are in [`docs/02-prd.md`](docs/02-prd.md).
 
@@ -26,7 +26,7 @@ It is built with plain HTML, CSS, and JavaScript (no framework, no build step) a
 * For the browser tests only: Playwright's Chromium browser, installed with one command (see below).
 * Python is **not** required. (See "Other ways to run" if you prefer it.)
 
-**No secrets, API keys, backend credentials, or `.env` file are required to run this project.**
+**No secrets, API keys, backend credentials, or environment variables are required to run this project.** The app does not load or read a `.env` file. The repository includes a comments-only `.env.example` so the setup step `cp .env.example .env` (below) succeeds.
 
 Check your Node.js version before you start:
 
@@ -47,6 +47,12 @@ git clone --branch claude/practical-euler-lwkor2 --single-branch https://github.
 ```bash
 cd capstone-paksa-task-board
 ```
+
+```bash
+cp .env.example .env
+```
+
+This creates `.env` from the template. No values need to be filled in: the app does not require secrets or environment variables, and it does not read `.env`. The `.env` file is listed in `.gitignore`, so it will not be committed.
 
 ```bash
 npm ci
